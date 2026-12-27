@@ -1,0 +1,14 @@
+# Changelog
+
+## [1.0.0] - 2026-12-27
+
+First release.
+
+### Added
+
+- Quick menu over any app, opened with Home or View (−).
+- Button shortcuts for two apps of your choice, recent apps, notifications, quick settings, the keyboard and mouse mode. Every button can be changed.
+- Recent apps with the D-pad: open with A, close with X.
+- Mouse mode: a cursor on the left stick, scrolling on the right stick, tap and drag with A or R2.
+- Typing on the on-screen keyboard with the controller, jumping from key to key with the D-pad.
+- English, Brazilian Portuguese and Spanish, chosen in the app.
