@@ -59,4 +59,10 @@
     <string name="right_stick">Right stick</string>
     <string name="dpad">D-pad</string>
     <string name="language">Language</string>
+    <string name="theme">Theme</string>
+    <string name="theme_night">Night</string>
+    <string name="theme_one_dark">One Dark</string>
+    <string name="theme_nord">Nord</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_sand">Sand</string>
 </resources>
