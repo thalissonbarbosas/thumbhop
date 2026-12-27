@@ -80,6 +80,14 @@ class Config {
         saved.edit().putString("language", language).apply();
     }
 
+    Theme theme() {
+        return Theme.named(saved.getString("theme", null));
+    }
+
+    void setTheme(Theme theme) {
+        saved.edit().putString("theme", theme.name()).apply();
+    }
+
     static Context localized(Context context) {
         Configuration override = new Configuration();
         override.setLocale(Locale.forLanguageTag(new Config(context).language()));
@@ -101,11 +109,11 @@ class Config {
     }
 
     Drawable icon(Shortcuts shortcut) {
-        if (shortcut.icon != 0) return Ui.icon(context, shortcut.icon, Ui.TEXT_SECONDARY);
+        if (shortcut.icon != 0) return Ui.icon(context, shortcut.icon, Ui.theme.textSecondary);
         try {
             return context.getPackageManager().getApplicationIcon(app(shortcut));
         } catch (PackageManager.NameNotFoundException e) {
-            return Ui.icon(context, R.drawable.ic_tab_apps, Ui.TEXT_SECONDARY);
+            return Ui.icon(context, R.drawable.ic_tab_apps, Ui.theme.textSecondary);
         }
     }
 

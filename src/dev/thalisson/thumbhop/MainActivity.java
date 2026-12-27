@@ -16,6 +16,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -23,13 +24,14 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.IntConsumer;
 
 public class MainActivity extends Activity {
-    private static final int[] TAB_LABELS = {R.string.tab_control, R.string.tab_shortcuts, R.string.tab_apps, R.string.tab_mouse};
-    private static final int[] TAB_ICONS = {R.drawable.ic_tab_control, R.drawable.ic_tab_shortcuts, R.drawable.ic_tab_apps, R.drawable.ic_tab_mouse};
-    private static final int[] TAB_HINTS = {R.string.control_hint, R.string.shortcuts_hint, R.string.apps_hint, R.string.mouse_hint};
+    private static final int[] TAB_LABELS = {R.string.tab_control, R.string.tab_mouse, R.string.tab_apps, R.string.tab_shortcuts, R.string.tab_settings};
+    private static final int[] TAB_ICONS = {R.drawable.ic_tab_control, R.drawable.ic_tab_mouse, R.drawable.ic_tab_apps, R.drawable.ic_tab_shortcuts, R.drawable.ic_tab_settings};
+    private static final int[] TAB_HINTS = {R.string.control_hint, R.string.mouse_hint, R.string.apps_hint, R.string.shortcuts_hint, R.string.settings_hint};
     private static final String[] LANGUAGES = {"en", "pt-BR", "es"};
     private static final String[] LANGUAGE_NAMES = {"English", "Português (Brasil)", "Español"};
     private static final int MIN_SPEED = 40;
@@ -51,8 +53,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle state) {
-        super.onCreate(state);
         config = new Config(this);
+        Ui.theme = config.theme();
+        if (Ui.theme.light) setTheme(android.R.style.Theme_DeviceDefault_Light_NoActionBar);
+        super.onCreate(state);
         tab = state == null ? 0 : state.getInt("tab");
         savedRow = state == null ? -1 : state.getInt("row");
         wide = getResources().getConfiguration().screenWidthDp >= 600;
@@ -74,11 +78,11 @@ public class MainActivity extends Activity {
         hints = new LinearLayout(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Ui.GROUND);
+        root.setBackgroundColor(Ui.theme.ground);
         root.addView(panes, new LinearLayout.LayoutParams(-1, 0, 1));
         if (wide) {
             View line = new View(this);
-            line.setBackgroundColor(Ui.HAIRLINE);
+            line.setBackgroundColor(Ui.theme.hairline());
             root.addView(line, new LinearLayout.LayoutParams(-1, dp(1)));
             root.addView(hints);
         }
@@ -90,8 +94,10 @@ public class MainActivity extends Activity {
             root.setPadding(0, 0, 0, bars.bottom);
             return insets;
         });
-        rail.setBackgroundColor(Ui.RAIL);
+        rail.setBackgroundColor(Ui.theme.rail);
         setContentView(root);
+        int darkIcons = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+        getWindow().getInsetsController().setSystemBarsAppearance(Ui.theme.light ? darkIcons : 0, darkIcons);
     }
 
     @Override
@@ -142,18 +148,19 @@ public class MainActivity extends Activity {
         renderRail();
         renderHints();
         content.removeAllViews();
-        TextView title = Ui.strong(Ui.text(this, getString(TAB_LABELS[tab]), 22, Ui.TEXT));
+        TextView title = Ui.strong(Ui.text(this, getString(TAB_LABELS[tab]), 22, Ui.theme.text));
         title.setAccessibilityHeading(true);
         title.setPadding(dp(16), 0, dp(16), dp(8));
         content.addView(title);
-        TextView hint = Ui.text(this, getString(TAB_HINTS[tab]), 14, Ui.TEXT_SECONDARY);
+        TextView hint = Ui.text(this, getString(TAB_HINTS[tab]), 14, Ui.theme.textSecondary);
         hint.setPadding(dp(16), 0, dp(16), dp(16));
         content.addView(hint);
         switch (tab) {
             case 0 -> controlTab();
-            case 1 -> shortcutsTab();
+            case 1 -> mouseTab();
             case 2 -> appsTab();
-            default -> mouseTab();
+            case 3 -> shortcutsTab();
+            default -> settingsTab();
         }
         focusRow(focused);
     }
@@ -168,9 +175,9 @@ public class MainActivity extends Activity {
         String back = getString(R.string.hint_back);
         hints.removeAllViews();
         hints.addView(switch (tab) {
-            case 0, 1 -> Ui.hints(this, "L1 R1", tabs, "A", change, "X", getString(R.string.hint_clear), "B", back);
-            case 2 -> Ui.hints(this, "L1 R1", tabs, "A", change, "B", back);
-            default -> Ui.hints(this, "L1 R1", tabs, "B", back);
+            case 0, 3 -> Ui.hints(this, "L1 R1", tabs, "A", change, "X", getString(R.string.hint_clear), "B", back);
+            case 1 -> Ui.hints(this, "L1 R1", tabs, "B", back);
+            default -> Ui.hints(this, "L1 R1", tabs, "A", change, "B", back);
         });
     }
 
@@ -178,9 +185,9 @@ public class MainActivity extends Activity {
         rail.removeAllViews();
         rail.addView(brand());
         View line = new View(this);
-        line.setBackgroundColor(Ui.HAIRLINE);
+        line.setBackgroundColor(Ui.theme.hairline());
         LinearLayout.LayoutParams below = new LinearLayout.LayoutParams(-1, dp(1));
-        below.bottomMargin = dp(12);
+        below.bottomMargin = dp(4);
         rail.addView(line, below);
         LinearLayout tabs = new LinearLayout(this);
         tabs.setOrientation(wide ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
@@ -191,19 +198,19 @@ public class MainActivity extends Activity {
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
             item.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
-            item.setPadding(dp(12), 0, dp(12), 0);
-            item.setBackground(focusable(active ? Ui.ACCENT : 0, active ? Ui.TEXT : Ui.ACCENT));
+            item.setPadding(dp(wide ? 12 : 4), 0, dp(wide ? 12 : 4), 0);
+            item.setBackground(focusable(active ? Ui.theme.accent : 0, active ? Ui.theme.text : Ui.theme.accent));
             item.setFocusable(true);
             item.setSelected(active);
             item.setOnClickListener(v -> openTab(position, !v.isInTouchMode()));
-            int color = active ? Ui.ON_ACCENT : Ui.TEXT_SECONDARY;
+            int color = active ? Ui.theme.onAccent : Ui.theme.textSecondary;
             item.addView(Ui.image(this, Ui.icon(this, TAB_ICONS[i], color)), new LinearLayout.LayoutParams(dp(20), dp(20)));
             TextView label = Ui.strong(Ui.text(this, getString(TAB_LABELS[i]), wide ? 16 : 12, color));
             LinearLayout.LayoutParams params = Ui.size(-2, -2, 0, wide ? dp(12) : 0);
             if (!wide) params.topMargin = dp(4);
             item.addView(label, params);
             LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(wide ? dp(184) : 0, dp(wide ? 40 : 56), wide ? 0 : 1);
-            if (wide) place.bottomMargin = dp(4);
+            if (wide) place.bottomMargin = dp(2);
             tabs.addView(item, place);
         }
         if (!wide) return;
@@ -212,9 +219,9 @@ public class MainActivity extends Activity {
         status.setGravity(Gravity.CENTER_VERTICAL);
         status.setPadding(dp(16), 0, dp(12), 0);
         View dot = new View(this);
-        dot.setBackground(Ui.shape(this, PadService.running ? 0xFF6FBF8B : 0xFFE0796B, 4));
+        dot.setBackground(Ui.shape(this, PadService.running ? 0xFF379058 : 0xFFD9604F, 4));
         status.addView(dot, new LinearLayout.LayoutParams(dp(8), dp(8)));
-        status.addView(Ui.text(this, getString(PadService.running ? R.string.service_on : R.string.service_off), 13, Ui.TEXT_SECONDARY), Ui.size(-2, -2, 0, dp(12)));
+        status.addView(Ui.text(this, getString(PadService.running ? R.string.service_on : R.string.service_off), 13, Ui.theme.textSecondary), Ui.size(-2, -2, 0, dp(12)));
         rail.addView(status, new LinearLayout.LayoutParams(-1, dp(24)));
     }
 
@@ -223,7 +230,7 @@ public class MainActivity extends Activity {
         brand.setGravity(Gravity.CENTER_VERTICAL);
         brand.setPadding(dp(4), 0, dp(4), dp(12));
         brand.addView(Ui.image(this, getDrawable(R.drawable.logo_color)), new LinearLayout.LayoutParams(dp(40), dp(40)));
-        brand.addView(Ui.strong(Ui.text(this, "ThumbHop", 20, Ui.TEXT)), Ui.size(-2, -2, 0, dp(12)));
+        brand.addView(Ui.strong(Ui.text(this, "ThumbHop", 20, Ui.theme.text)), Ui.size(-2, -2, 0, dp(12)));
         return brand;
     }
 
@@ -235,9 +242,15 @@ public class MainActivity extends Activity {
         mainButtonRow(R.drawable.ic_second, R.string.second_button, R.string.second_detail, Config.SECOND);
         row(icon(R.drawable.ic_help), getString(R.string.back_buttons), getString(R.string.back_detail), null,
                 () -> dialog().setTitle(R.string.back_buttons).setMessage(R.string.back_steps).setPositiveButton(android.R.string.ok, null).show(), null);
+    }
+
+    private void settingsTab() {
+        String[] themes = Arrays.stream(Theme.values()).map(theme -> getString(theme.label)).toArray(String[]::new);
+        row(icon(R.drawable.ic_theme), getString(R.string.theme), null, Ui.text(this, themes[Ui.theme.ordinal()], 14, Ui.theme.textSecondary),
+                () -> askChoice(R.string.theme, themes, Ui.theme.ordinal(), position -> config.setTheme(Theme.values()[position])), null);
         int language = List.of(LANGUAGES).indexOf(config.language());
-        row(icon(R.drawable.ic_language), getString(R.string.language), null, Ui.text(this, LANGUAGE_NAMES[language], 14, Ui.TEXT_SECONDARY),
-                () -> askLanguage(language), null);
+        row(icon(R.drawable.ic_language), getString(R.string.language), null, Ui.text(this, LANGUAGE_NAMES[language], 14, Ui.theme.textSecondary),
+                () -> askChoice(R.string.language, LANGUAGE_NAMES, language, position -> config.setLanguage(LANGUAGES[position])), null);
         row(icon(R.drawable.ic_reset), getString(R.string.reset), null, null, () -> dialog().setMessage(R.string.reset)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, which) -> {
@@ -248,7 +261,7 @@ public class MainActivity extends Activity {
 
     private void mainButtonRow(int icon, int label, int detail, String slot) {
         int button = config.mainButton(slot);
-        row(icon(icon), getString(label), getString(detail), Ui.key(this, buttonOrDash(button), Ui.TEXT),
+        row(icon(icon), getString(label), getString(detail), Ui.key(this, buttonOrDash(button), Ui.theme.text),
                 () -> askButton(getString(label), true, chosen -> config.setMainButton(slot, chosen)),
                 () -> config.setMainButton(slot, Config.NO_BUTTON)).setContentDescription(getString(label) + ", " + config.buttonName(button));
     }
@@ -257,7 +270,7 @@ public class MainActivity extends Activity {
         for (Shortcuts shortcut : Shortcuts.values()) {
             int button = config.button(shortcut);
             String label = config.label(shortcut);
-            row(config.icon(shortcut), label, null, Ui.key(this, buttonOrDash(button), Ui.TEXT),
+            row(config.icon(shortcut), label, null, Ui.key(this, buttonOrDash(button), Ui.theme.text),
                     () -> askButton(label, false, chosen -> config.setButton(shortcut, chosen)),
                     () -> config.setButton(shortcut, Config.NO_BUTTON)).setContentDescription(label + ", " + config.buttonName(button));
         }
@@ -271,7 +284,7 @@ public class MainActivity extends Activity {
 
     private void mouseTab() {
         LinearLayout speed = row(icon(R.drawable.ic_speed), getString(R.string.cursor_speed), null, null, null, null);
-        TextView value = Ui.text(this, config.cursorSpeed() + "%", 16, Ui.TEXT);
+        TextView value = Ui.text(this, config.cursorSpeed() + "%", 16, Ui.theme.text);
         value.setGravity(Gravity.END);
         value.setFontFeatureSettings("tnum");
         SeekBar bar = new SeekBar(this);
@@ -279,8 +292,8 @@ public class MainActivity extends Activity {
         bar.setMax(MAX_SPEED);
         bar.setKeyProgressIncrement(10);
         bar.setProgress(config.cursorSpeed());
-        bar.setProgressTintList(ColorStateList.valueOf(Ui.ACCENT));
-        bar.setThumbTintList(ColorStateList.valueOf(Ui.ACCENT));
+        bar.setProgressTintList(ColorStateList.valueOf(Ui.theme.accent));
+        bar.setThumbTintList(ColorStateList.valueOf(Ui.theme.accent));
         bar.setContentDescription(getString(R.string.cursor_speed));
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -319,12 +332,12 @@ public class MainActivity extends Activity {
         line.setPadding(dp(16), 0, dp(16), 0);
         LinearLayout left = new LinearLayout(this);
         if (keys.length() > 5) {
-            left.addView(Ui.text(this, keys, 14, Ui.TEXT));
+            left.addView(Ui.text(this, keys, 14, Ui.theme.text));
         } else {
-            for (String key : keys.split(" ")) left.addView(Ui.key(this, key, Ui.TEXT), Ui.size(-2, -2, 0, left.getChildCount() == 0 ? 0 : dp(4)));
+            for (String key : keys.split(" ")) left.addView(Ui.key(this, key, Ui.theme.text), Ui.size(-2, -2, 0, left.getChildCount() == 0 ? 0 : dp(4)));
         }
         line.addView(left, new LinearLayout.LayoutParams(dp(152), -2));
-        line.addView(Ui.text(this, getString(action), 14, Ui.TEXT_SECONDARY), new LinearLayout.LayoutParams(0, -2, 1));
+        line.addView(Ui.text(this, getString(action), 14, Ui.theme.textSecondary), new LinearLayout.LayoutParams(0, -2, 1));
         content.addView(line, new LinearLayout.LayoutParams(-1, dp(40)));
     }
 
@@ -336,17 +349,17 @@ public class MainActivity extends Activity {
         row.addView(Ui.image(this, icon), new LinearLayout.LayoutParams(dp(24), dp(24)));
         LinearLayout words = new LinearLayout(this);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.addView(Ui.text(this, title, 16, Ui.TEXT));
+        words.addView(Ui.text(this, title, 16, Ui.theme.text));
         if (detail != null) {
             LinearLayout.LayoutParams below = new LinearLayout.LayoutParams(-2, -2);
             below.topMargin = dp(4);
-            words.addView(Ui.text(this, detail, 13, Ui.TEXT_MUTED), below);
+            words.addView(Ui.text(this, detail, 13, Ui.theme.textMuted), below);
         }
         row.addView(words, Ui.size(0, -2, 1, dp(16)));
         if (value != null) row.addView(value, Ui.size(-2, -2, 0, dp(12)));
         if (action != null) {
             row.setFocusable(true);
-            row.setBackground(focusable(Ui.SURFACE, Ui.ACCENT));
+            row.setBackground(focusable(Ui.theme.surface, Ui.theme.accent));
             row.setOnClickListener(v -> action.run());
         }
         if (clear != null) {
@@ -362,11 +375,11 @@ public class MainActivity extends Activity {
     }
 
     private StateListDrawable focusable(int rest, int ring) {
-        GradientDrawable focused = Ui.shape(this, rest == Ui.ACCENT ? rest : Ui.RAISED, 12);
+        GradientDrawable focused = Ui.shape(this, rest == Ui.theme.accent ? rest : Ui.theme.raised, 12);
         focused.setStroke(dp(2), ring);
         StateListDrawable states = new StateListDrawable();
         states.addState(new int[]{android.R.attr.state_focused}, focused);
-        states.addState(new int[]{android.R.attr.state_pressed}, Ui.shape(this, rest == Ui.ACCENT ? rest : Ui.RAISED, 12));
+        states.addState(new int[]{android.R.attr.state_pressed}, Ui.shape(this, rest == Ui.theme.accent ? rest : Ui.theme.raised, 12));
         states.addState(new int[]{}, Ui.shape(this, rest, 12));
         return states;
     }
@@ -418,7 +431,7 @@ public class MainActivity extends Activity {
         ArrayAdapter<ResolveInfo> adapter = new ArrayAdapter<>(this, 0, apps) {
             @Override
             public View getView(int position, View reused, ViewGroup parent) {
-                TextView view = reused == null ? Ui.text(MainActivity.this, "", 16, Ui.TEXT) : (TextView) reused;
+                TextView view = reused == null ? Ui.text(MainActivity.this, "", 16, Ui.theme.text) : (TextView) reused;
                 Drawable icon = getItem(position).loadIcon(getPackageManager());
                 icon.setBounds(0, 0, dp(32), dp(32));
                 view.setCompoundDrawablesRelative(icon, null, null, null);
@@ -436,10 +449,10 @@ public class MainActivity extends Activity {
         }).show();
     }
 
-    private void askLanguage(int current) {
-        dialog().setTitle(R.string.language).setSingleChoiceItems(LANGUAGE_NAMES, current, (d, position) -> {
+    private void askChoice(int title, String[] names, int current, IntConsumer save) {
+        dialog().setTitle(title).setSingleChoiceItems(names, current, (d, position) -> {
             d.dismiss();
-            config.setLanguage(LANGUAGES[position]);
+            save.accept(position);
             recreate();
         }).show();
     }
@@ -453,7 +466,7 @@ public class MainActivity extends Activity {
     }
 
     private Drawable icon(int resource) {
-        return Ui.icon(this, resource, Ui.TEXT_SECONDARY);
+        return Ui.icon(this, resource, Ui.theme.textSecondary);
     }
 
     private static String buttonOrDash(int button) {

@@ -59,4 +59,10 @@
     <string name="right_stick">Analógico direito</string>
     <string name="dpad">Direcional</string>
     <string name="language">Idioma</string>
+    <string name="theme">Tema</string>
+    <string name="theme_night">Noite</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_sand">Areia</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="settings_hint">Tema, idioma e padrões</string>
 </resources>

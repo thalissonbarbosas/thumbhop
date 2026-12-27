@@ -363,6 +363,7 @@ public class PadService extends AccessibilityService {
     private void openMenu() {
         tapped = Config.NO_BUTTON;
         held.removeIf(button -> !config.isMainButton(button));
+        Ui.theme = config.theme();
         menu = new MenuView(Config.localized(this), config, cursor != null);
         windows.addView(menu, overlay(menu.width(), WindowManager.LayoutParams.WRAP_CONTENT));
         grabSticks(true);

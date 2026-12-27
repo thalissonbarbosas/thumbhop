@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- Themes for the settings and the quick menu: Night, One Dark, Nord, Light and Sand.
+- A Settings tab with the theme, the language and "Restore defaults".
+
+### Changed
+
+- The tabs are now Controller, Mouse, Apps, Shortcuts and Settings.
+
 ## [1.0.0] - 2026-12-27
 
 First release.

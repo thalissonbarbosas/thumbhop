@@ -26,8 +26,8 @@ class MenuView extends LinearLayout {
         super(context);
         this.config = config;
         setOrientation(VERTICAL);
-        GradientDrawable panel = Ui.shape(context, Ui.GROUND, 20);
-        panel.setStroke(dp(1), Ui.HAIRLINE);
+        GradientDrawable panel = Ui.shape(context, Ui.theme.ground, 20);
+        panel.setStroke(dp(1), Ui.theme.hairline());
         setBackground(panel);
 
         LinearLayout grid = new LinearLayout(context);
@@ -48,7 +48,7 @@ class MenuView extends LinearLayout {
         addView(header());
         addView(grid);
         View line = new View(context);
-        line.setBackgroundColor(Ui.HAIRLINE);
+        line.setBackgroundColor(Ui.theme.hairline());
         addView(line, new LayoutParams(-1, dp(1)));
         addView(footer());
         for (int i = 0; i < tiles.size(); i++) paint(i, i == index);
@@ -78,13 +78,13 @@ class MenuView extends LinearLayout {
     private void paint(int position, boolean active) {
         LinearLayout tile = tiles.get(position);
         Shortcuts shortcut = Shortcuts.values()[position];
-        tile.setBackground(Ui.shape(getContext(), active ? Ui.ACCENT : Ui.SURFACE, 12));
-        if (shortcut.icon != 0) ((ImageView) tile.getChildAt(0)).setColorFilter(active ? Ui.ON_ACCENT : Ui.TEXT_SECONDARY);
-        ((TextView) tile.getChildAt(1)).setTextColor(active ? Ui.ON_ACCENT : Ui.TEXT);
+        tile.setBackground(Ui.shape(getContext(), active ? Ui.theme.accent : Ui.theme.surface, 12));
+        if (shortcut.icon != 0) ((ImageView) tile.getChildAt(0)).setColorFilter(active ? Ui.theme.onAccent : Ui.theme.textSecondary);
+        ((TextView) tile.getChildAt(1)).setTextColor(active ? Ui.theme.onAccent : Ui.theme.text);
         if (tile.getChildCount() > 2) tile.removeViewAt(2);
         int button = config.button(shortcut);
         if (button != Config.NO_BUTTON) {
-            tile.addView(Ui.key(getContext(), Config.buttonGlyph(button), active ? Ui.ON_ACCENT : Ui.TEXT), Ui.size(-2, -2, 0, dp(8)));
+            tile.addView(Ui.key(getContext(), Config.buttonGlyph(button), active ? Ui.theme.onAccent : Ui.theme.text), Ui.size(-2, -2, 0, dp(8)));
         }
     }
 
@@ -95,7 +95,7 @@ class MenuView extends LinearLayout {
         boolean narrow = width() < dp(WIDTH_DP);
         int icon = dp(!large ? 20 : narrow ? 28 : 40);
         tile.addView(Ui.image(getContext(), config.icon(shortcut)), new LayoutParams(icon, icon));
-        TextView text = Ui.text(getContext(), label, large && !narrow ? 18 : 16, Ui.TEXT);
+        TextView text = Ui.text(getContext(), label, large && !narrow ? 18 : 16, Ui.theme.text);
         if (large) Ui.strong(text);
         text.setMaxLines(2);
         tile.addView(text, Ui.size(0, -2, 1, dp(12)));
@@ -110,10 +110,10 @@ class MenuView extends LinearLayout {
         header.addView(Ui.image(getContext(), getContext().getDrawable(R.drawable.logo_color)), new LayoutParams(dp(24), dp(24)));
         int main = config.mainButton(Config.MAIN) == Config.NO_BUTTON ? config.mainButton(Config.SECOND) : config.mainButton(Config.MAIN);
         String direct = getContext().getString(R.string.hint_direct, config.buttonName(main));
-        header.addView(Ui.text(getContext(), direct, 13, Ui.TEXT_SECONDARY), Ui.size(0, -2, 1, dp(8)));
+        header.addView(Ui.text(getContext(), direct, 13, Ui.theme.textSecondary), Ui.size(0, -2, 1, dp(8)));
         int battery = getContext().getSystemService(BatteryManager.class).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
         String status = DateFormat.getTimeFormat(getContext()).format(new Date()) + "   " + battery + "%";
-        header.addView(Ui.text(getContext(), status, 13, Ui.TEXT_SECONDARY));
+        header.addView(Ui.text(getContext(), status, 13, Ui.theme.textSecondary));
         return header;
     }
 

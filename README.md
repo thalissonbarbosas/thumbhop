@@ -2,7 +2,7 @@
 
 Control all of Android with a gamepad, no touch needed: open your game launchers, pull down notifications, switch or close apps, move a mouse cursor and type.
 
-No root and no internet permission. In English, Brazilian Portuguese and Spanish.
+No root and no internet permission. In English, Brazilian Portuguese and Spanish, with dark and light themes.
 
 <p align="center">
   <img src="docs/quick-menu.png" width="49%" alt="Quick menu with two apps, recent apps, notifications, keyboard and mouse mode">
@@ -10,7 +10,7 @@ No root and no internet permission. In English, Brazilian Portuguese and Spanish
 </p>
 <p align="center">
   <img src="docs/mouse-mode.png" width="49%" alt="Mouse mode, with a cursor moved by the left stick">
-  <img src="docs/language.png" width="49%" alt="Language option: English, Portuguese or Spanish">
+  <img src="docs/settings.png" width="49%" alt="Settings tab in the Light theme, with the theme and the language">
 </p>
 
 ## Install

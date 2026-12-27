@@ -11,17 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 class Ui {
-    static final int GROUND = 0xFF101319;
-    static final int RAIL = 0xFF0B0D12;
-    static final int SURFACE = 0xFF1A1E27;
-    static final int RAISED = 0xFF262B37;
-    static final int HAIRLINE = 0x14F1F2F5;
-    static final int KEY_EDGE = 0x52F1F2F5;
-    static final int TEXT = 0xFFF1F2F5;
-    static final int TEXT_SECONDARY = 0xFFB3B9C6;
-    static final int TEXT_MUTED = 0xFF8F96A6;
-    static final int ACCENT = 0xFFFCA311;
-    static final int ON_ACCENT = 0xFF1A1408;
+    static Theme theme = Theme.NIGHT;
 
     static int dp(Context context, float value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
@@ -66,7 +56,7 @@ class Ui {
         key.setGravity(Gravity.CENTER);
         boolean round = glyph.length() == 1 || glyph.endsWith("3");
         GradientDrawable edge = shape(context, 0, round ? 14 : 8);
-        edge.setStroke(dp(context, 1), color == TEXT ? KEY_EDGE : color);
+        edge.setStroke(dp(context, 1), color == theme.text ? theme.keyEdge() : color);
         key.setBackground(edge);
         key.setMinimumWidth(dp(context, round ? 28 : 36));
         key.setMinWidth(dp(context, round ? 28 : 36));
@@ -88,10 +78,10 @@ class Ui {
         for (int i = 0; i < pairs.length; i += 2) {
             int gap = 0;
             for (String glyph : pairs[i].split(" ")) {
-                bar.addView(key(context, glyph, TEXT), size(-2, -2, 0, dp(context, i > 0 && gap == 0 ? 20 : gap)));
+                bar.addView(key(context, glyph, theme.text), size(-2, -2, 0, dp(context, i > 0 && gap == 0 ? 20 : gap)));
                 gap = 4;
             }
-            bar.addView(text(context, pairs[i + 1], 13, TEXT_SECONDARY), size(-2, -2, 0, dp(context, 8)));
+            bar.addView(text(context, pairs[i + 1], 13, theme.textSecondary), size(-2, -2, 0, dp(context, 8)));
         }
         return bar;
     }
