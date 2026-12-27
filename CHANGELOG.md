@@ -1,9 +1,14 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.0] - 2026-12-27
+
+### Added
+
+- "Check for updates" in the settings: finds the latest release on GitHub, shows what changed and opens the Android installer.
 
 ### Changed
 
+- ThumbHop now has the internet permission, used only when you check for updates.
 - New logo: a T drawn as a thumbstick.
 
 ## [1.1.0] - 2026-12-27
