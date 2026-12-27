@@ -2,7 +2,7 @@
 
 Control all of Android with a gamepad, no touch needed: open your game launchers, pull down notifications, switch or close apps, move a mouse cursor and type.
 
-No root and no internet permission. In English, Brazilian Portuguese and Spanish, with dark and light themes.
+No root needed. In English, Brazilian Portuguese and Spanish, with dark and light themes.
 
 <p align="center">
   <img src="docs/quick-menu.png" width="49%" alt="Quick menu with two apps, recent apps, notifications, keyboard and mouse mode">
@@ -20,6 +20,12 @@ Needs Android 14 or newer.
 1. Download the APK from the [latest release](../../releases/latest) and install it.
 2. Open ThumbHop and choose "Turn the service on".
 3. Turn on ThumbHop under Accessibility. If Android says the setting is restricted, open the app's info page, tap the menu and choose "Allow restricted settings".
+
+## Updates
+
+In **Settings**, choose "Check for updates". ThumbHop looks for a newer release on GitHub, shows what changed and opens the Android installer, which only accepts an APK signed with the same key. The first time, Android asks you to allow installs from ThumbHop; then choose "Check for updates" again. ThumbHop closes while it updates, and the service stays on.
+
+Versions before 1.2.0 have no such button: install 1.2.0 by hand once.
 
 ## Shortcuts
 
@@ -70,7 +76,9 @@ It turns on by itself in notifications and the keyboard, and off again when you 
 
 ## Privacy
 
-ThumbHop is an accessibility service, so Android lets it read the screen and the controller. It uses that to find text fields, keyboard keys and the app in front. It stores only your settings, and it cannot send anything because it has no internet permission.
+ThumbHop is an accessibility service, so Android lets it read the screen and the controller. It uses that to find text fields, keyboard keys and the app in front. It stores only your settings.
+
+It uses the internet only when you choose "Check for updates", and only to reach GitHub, which sees your IP address as on any visit. It never sends what is on the screen or what you press. Up to version 1.1.0 it had no internet permission at all.
 
 ## Build
 
