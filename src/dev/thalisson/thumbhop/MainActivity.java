@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private static final int MAX_SPEED = 200;
 
     private Config config;
+    private Updater updater;
     private LinearLayout rail;
     private LinearLayout content;
     private LinearLayout hints;
@@ -59,6 +60,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         tab = state == null ? 0 : state.getInt("tab");
         savedRow = state == null ? -1 : state.getInt("row");
+        updater = new Updater(this, () -> render(true));
         wide = getResources().getConfiguration().screenWidthDp >= 600;
 
         rail = new LinearLayout(this);
@@ -112,6 +114,12 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         PadService.capture = null;
+    }
+
+    @Override
+    protected void onDestroy() {
+        updater.close();
+        super.onDestroy();
     }
 
     @Override
@@ -251,6 +259,7 @@ public class MainActivity extends Activity {
         int language = List.of(LANGUAGES).indexOf(config.language());
         row(icon(R.drawable.ic_language), getString(R.string.language), null, Ui.text(this, LANGUAGE_NAMES[language], 14, Ui.theme.textSecondary),
                 () -> askChoice(R.string.language, LANGUAGE_NAMES, language, position -> config.setLanguage(LANGUAGES[position])), null);
+        row(icon(R.drawable.ic_update), getString(R.string.update), null, Ui.text(this, updater.status(), 14, Ui.theme.textSecondary), updater::check, null);
         row(icon(R.drawable.ic_reset), getString(R.string.reset), null, null, () -> dialog().setMessage(R.string.reset)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, which) -> {

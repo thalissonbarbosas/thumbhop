@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_description">Controla todo Android con el gamepad: cursor, atajos, apps abiertas, notificaciones y teclado. Lee la pantalla solo para encontrar campos de texto, teclas del teclado y la app en primer plano. No tiene acceso a internet.</string>
+    <string name="service_description">Controla todo Android con el gamepad: cursor, atajos, apps abiertas, notificaciones y teclado. Lee la pantalla solo para encontrar campos de texto, teclas del teclado y la app en primer plano. Solo usa internet cuando buscas actualizaciones.</string>
     <string name="service_on">Servicio activado</string>
     <string name="service_off">Servicio desactivado</string>
     <string name="main_button">Botón principal</string>
@@ -64,5 +64,14 @@
     <string name="theme_light">Claro</string>
     <string name="theme_sand">Arena</string>
     <string name="tab_settings">Ajustes</string>
-    <string name="settings_hint">Tema, idioma y valores iniciales</string>
+    <string name="settings_hint">Tema, idioma, actualizaciones y valores iniciales</string>
+    <string name="update">Buscar actualizaciones</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_downloading">Descargando…</string>
+    <string name="update_available">ThumbHop %1$s disponible</string>
+    <string name="update_install">Actualizar</string>
+    <string name="update_later">Después</string>
+    <string name="update_none">Ya tienes la versión más reciente</string>
+    <string name="update_check_failed">No se pudo buscar actualizaciones</string>
+    <string name="update_failed">No se pudo instalar la actualización</string>
 </resources>
