@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<ruleList>
+    <emulator name="DROIDDECK">
+        <rule type="androidpackage">
+            <entry>com.droiddeck.launcher/com.droiddeck.launcher.FrontEndActivity</entry>
+        </rule>
+    </emulator>
+</ruleList>
