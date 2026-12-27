@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<systemList>
+    <system>
+        <name>steam</name>
+        <fullname>Valve Steam</fullname>
+        <path>%ROMPATH%/droiddeck</path>
+        <extension>.steam</extension>
+        <command label="DroidDeck">%EMULATOR_DROIDDECK% %ACTION%=com.droiddeck.launcher.LAUNCH_GAME %EXTRA_app_id%=%INJECT%=%ROM%</command>
+        <platform>steam</platform>
+        <theme>steam</theme>
+    </system>
+    <system>
+        <name>epic</name>
+        <fullname>Epic Games Store</fullname>
+        <path>%ROMPATH%/droiddeck</path>
+        <extension>.epic</extension>
+        <command label="DroidDeck">%EMULATOR_DROIDDECK% %ACTION%=com.droiddeck.launcher.LAUNCH_GAME %EXTRA_app_id%=%INJECT%=%ROM%</command>
+        <platform>pcwindows</platform>
+        <theme>epic</theme>
+    </system>
+    <system>
+        <name>ubisoft</name>
+        <fullname>Ubisoft Connect</fullname>
+        <path>%ROMPATH%/droiddeck</path>
+        <extension>.ubisoft</extension>
+        <command label="DroidDeck">%EMULATOR_DROIDDECK% %ACTION%=com.droiddeck.launcher.LAUNCH_GAME %EXTRA_app_id%=%INJECT%=%ROM%</command>
+        <platform>pcwindows</platform>
+        <theme>ubisoft</theme>
+    </system>
+</systemList>
