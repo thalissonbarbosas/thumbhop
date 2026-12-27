@@ -63,4 +63,6 @@
     <string name="theme_night">Noche</string>
     <string name="theme_light">Claro</string>
     <string name="theme_sand">Arena</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="settings_hint">Tema, idioma y valores iniciales</string>
 </resources>

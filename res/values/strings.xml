@@ -65,4 +65,6 @@
     <string name="theme_nord">Nord</string>
     <string name="theme_light">Light</string>
     <string name="theme_sand">Sand</string>
+    <string name="tab_settings">Settings</string>
+    <string name="settings_hint">Theme, language and defaults</string>
 </resources>

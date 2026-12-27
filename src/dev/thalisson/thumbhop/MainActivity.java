@@ -29,9 +29,9 @@ import java.util.List;
 import java.util.function.IntConsumer;
 
 public class MainActivity extends Activity {
-    private static final int[] TAB_LABELS = {R.string.tab_control, R.string.tab_shortcuts, R.string.tab_apps, R.string.tab_mouse};
-    private static final int[] TAB_ICONS = {R.drawable.ic_tab_control, R.drawable.ic_tab_shortcuts, R.drawable.ic_tab_apps, R.drawable.ic_tab_mouse};
-    private static final int[] TAB_HINTS = {R.string.control_hint, R.string.shortcuts_hint, R.string.apps_hint, R.string.mouse_hint};
+    private static final int[] TAB_LABELS = {R.string.tab_control, R.string.tab_mouse, R.string.tab_apps, R.string.tab_shortcuts, R.string.tab_settings};
+    private static final int[] TAB_ICONS = {R.drawable.ic_tab_control, R.drawable.ic_tab_mouse, R.drawable.ic_tab_apps, R.drawable.ic_tab_shortcuts, R.drawable.ic_tab_settings};
+    private static final int[] TAB_HINTS = {R.string.control_hint, R.string.mouse_hint, R.string.apps_hint, R.string.shortcuts_hint, R.string.settings_hint};
     private static final String[] LANGUAGES = {"en", "pt-BR", "es"};
     private static final String[] LANGUAGE_NAMES = {"English", "Português (Brasil)", "Español"};
     private static final int MIN_SPEED = 40;
@@ -157,9 +157,10 @@ public class MainActivity extends Activity {
         content.addView(hint);
         switch (tab) {
             case 0 -> controlTab();
-            case 1 -> shortcutsTab();
+            case 1 -> mouseTab();
             case 2 -> appsTab();
-            default -> mouseTab();
+            case 3 -> shortcutsTab();
+            default -> settingsTab();
         }
         focusRow(focused);
     }
@@ -174,9 +175,9 @@ public class MainActivity extends Activity {
         String back = getString(R.string.hint_back);
         hints.removeAllViews();
         hints.addView(switch (tab) {
-            case 0, 1 -> Ui.hints(this, "L1 R1", tabs, "A", change, "X", getString(R.string.hint_clear), "B", back);
-            case 2 -> Ui.hints(this, "L1 R1", tabs, "A", change, "B", back);
-            default -> Ui.hints(this, "L1 R1", tabs, "B", back);
+            case 0, 3 -> Ui.hints(this, "L1 R1", tabs, "A", change, "X", getString(R.string.hint_clear), "B", back);
+            case 1 -> Ui.hints(this, "L1 R1", tabs, "B", back);
+            default -> Ui.hints(this, "L1 R1", tabs, "A", change, "B", back);
         });
     }
 
@@ -186,7 +187,7 @@ public class MainActivity extends Activity {
         View line = new View(this);
         line.setBackgroundColor(Ui.theme.hairline());
         LinearLayout.LayoutParams below = new LinearLayout.LayoutParams(-1, dp(1));
-        below.bottomMargin = dp(12);
+        below.bottomMargin = dp(4);
         rail.addView(line, below);
         LinearLayout tabs = new LinearLayout(this);
         tabs.setOrientation(wide ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
@@ -197,7 +198,7 @@ public class MainActivity extends Activity {
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
             item.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
-            item.setPadding(dp(12), 0, dp(12), 0);
+            item.setPadding(dp(wide ? 12 : 4), 0, dp(wide ? 12 : 4), 0);
             item.setBackground(focusable(active ? Ui.theme.accent : 0, active ? Ui.theme.text : Ui.theme.accent));
             item.setFocusable(true);
             item.setSelected(active);
@@ -209,7 +210,7 @@ public class MainActivity extends Activity {
             if (!wide) params.topMargin = dp(4);
             item.addView(label, params);
             LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(wide ? dp(184) : 0, dp(wide ? 40 : 56), wide ? 0 : 1);
-            if (wide) place.bottomMargin = dp(4);
+            if (wide) place.bottomMargin = dp(2);
             tabs.addView(item, place);
         }
         if (!wide) return;
@@ -241,12 +242,15 @@ public class MainActivity extends Activity {
         mainButtonRow(R.drawable.ic_second, R.string.second_button, R.string.second_detail, Config.SECOND);
         row(icon(R.drawable.ic_help), getString(R.string.back_buttons), getString(R.string.back_detail), null,
                 () -> dialog().setTitle(R.string.back_buttons).setMessage(R.string.back_steps).setPositiveButton(android.R.string.ok, null).show(), null);
-        int language = List.of(LANGUAGES).indexOf(config.language());
-        row(icon(R.drawable.ic_language), getString(R.string.language), null, Ui.text(this, LANGUAGE_NAMES[language], 14, Ui.theme.textSecondary),
-                () -> askChoice(R.string.language, LANGUAGE_NAMES, language, position -> config.setLanguage(LANGUAGES[position])), null);
+    }
+
+    private void settingsTab() {
         String[] themes = Arrays.stream(Theme.values()).map(theme -> getString(theme.label)).toArray(String[]::new);
         row(icon(R.drawable.ic_theme), getString(R.string.theme), null, Ui.text(this, themes[Ui.theme.ordinal()], 14, Ui.theme.textSecondary),
                 () -> askChoice(R.string.theme, themes, Ui.theme.ordinal(), position -> config.setTheme(Theme.values()[position])), null);
+        int language = List.of(LANGUAGES).indexOf(config.language());
+        row(icon(R.drawable.ic_language), getString(R.string.language), null, Ui.text(this, LANGUAGE_NAMES[language], 14, Ui.theme.textSecondary),
+                () -> askChoice(R.string.language, LANGUAGE_NAMES, language, position -> config.setLanguage(LANGUAGES[position])), null);
         row(icon(R.drawable.ic_reset), getString(R.string.reset), null, null, () -> dialog().setMessage(R.string.reset)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, which) -> {
