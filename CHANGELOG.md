@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- New logo: a T drawn as a thumbstick.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added
