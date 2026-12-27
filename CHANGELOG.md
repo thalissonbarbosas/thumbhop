@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Themes for the settings and the quick menu: Night, One Dark, Nord, Light and Sand. Change it under Controller, Theme.
+
 ## [1.0.0] - 2026-12-27
 
 First release.
