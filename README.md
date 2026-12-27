@@ -54,6 +54,10 @@ It turns on by itself in notifications and the keyboard, and off again when you 
 | Menu (+) | Recent apps | Enter |
 | L1 / R1 | Swipe sideways | Same |
 
+## Use the phone as a console
+
+[This guide](docs/android-console/README.md) puts Steam, Epic and Ubisoft games next to your emulators in ES-DE, with the files to copy.
+
 ## GameSir G8+
 
 - **Do not hold Home and Menu (+) together:** three seconds restores the controller's factory settings.
