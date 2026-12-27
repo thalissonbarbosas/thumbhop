@@ -10,7 +10,7 @@ No root and no internet permission. In English, Brazilian Portuguese and Spanish
 </p>
 <p align="center">
   <img src="docs/mouse-mode.png" width="49%" alt="Mouse mode, with a cursor moved by the left stick">
-  <img src="docs/language.png" width="49%" alt="Language option: English, Portuguese or Spanish">
+  <img src="docs/settings.png" width="49%" alt="Settings tab in the Light theme, with the theme and the language">
 </p>
 
 ## Install
