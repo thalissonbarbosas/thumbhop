@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.1] - 2026-12-27
+
+### Changed
+
+- The One Dark and Nord themes use the teal of the logo too.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added
