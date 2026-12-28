@@ -2,6 +2,7 @@ package dev.thalisson.thumbhop;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
@@ -9,6 +10,7 @@ import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -23,6 +25,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,6 +37,7 @@ public class MainActivity extends Activity {
     private static final int[] TAB_HINTS = {R.string.control_hint, R.string.mouse_hint, R.string.apps_hint, R.string.shortcuts_hint, R.string.settings_hint};
     private static final String[] LANGUAGES = {"en", "pt-BR", "es"};
     private static final String[] LANGUAGE_NAMES = {"English", "Português (Brasil)", "Español"};
+    private static final String REPOSITORY = "https://github.com/thalissonbarbosas/thumbhop";
     private static final int MIN_SPEED = 40;
     private static final int MAX_SPEED = 200;
 
@@ -260,12 +264,21 @@ public class MainActivity extends Activity {
         row(icon(R.drawable.ic_language), getString(R.string.language), null, Ui.text(this, LANGUAGE_NAMES[language], 14, Ui.theme.textSecondary),
                 () -> askChoice(R.string.language, LANGUAGE_NAMES, language, position -> config.setLanguage(LANGUAGES[position])), null);
         row(icon(R.drawable.ic_update), getString(R.string.update), null, Ui.text(this, updater.status(), 14, Ui.theme.textSecondary), updater::check, null);
+        row(icon(R.drawable.ic_link), getString(R.string.github), null, null, this::openRepository, null);
         row(icon(R.drawable.ic_reset), getString(R.string.reset), null, null, () -> dialog().setMessage(R.string.reset)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, which) -> {
                     config.reset();
                     recreate();
                 }).show(), null);
+    }
+
+    private void openRepository() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(REPOSITORY)));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.not_installed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void mainButtonRow(int icon, int label, int detail, String slot) {

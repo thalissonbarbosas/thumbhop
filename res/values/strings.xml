@@ -76,4 +76,5 @@
     <string name="update_none">You have the latest version</string>
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_failed">Could not install the update</string>
+    <string name="github">ThumbHop on GitHub</string>
 </resources>

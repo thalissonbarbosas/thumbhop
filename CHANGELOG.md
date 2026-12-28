@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Settings** has a link to ThumbHop on GitHub.
+
 ## [1.2.2] - 2026-12-27
 
 ### Changed
