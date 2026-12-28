@@ -8,6 +8,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
+import android.hardware.input.InputManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -30,7 +31,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.IntConsumer;
 
-public class PadService extends AccessibilityService {
+public class PadService extends AccessibilityService implements InputManager.InputDeviceListener {
     private static final Set<String> GAME_APPS = Set.of("com.github.stenzek.duckstation", "com.retroarch",
             "org.ppsspp.ppsspp", "xyz.aethersx2.android", "com.xiaoji.egggame", "com.nvidia.geforcenow");
     private static final long AUTO_OFF_GRACE_MS = 1500;
@@ -66,6 +67,7 @@ public class PadService extends AccessibilityService {
     private float leftX, leftY, rightX, rightY, brake;
     private int dpadX, dpadY;
     private int tapped = Config.NO_BUTTON;
+    private int controller;
 
     @Override
     protected void onServiceConnected() {
@@ -74,12 +76,14 @@ public class PadService extends AccessibilityService {
         finger = new Finger(this);
         scroller = new Finger(this);
         getSoftKeyboardController().setShowMode(SHOW_MODE_IGNORE_HARD_KEYBOARD);
+        getSystemService(InputManager.class).registerInputDeviceListener(this, handler);
         running = true;
     }
 
     @Override
     public boolean onUnbind(Intent intent) {
         running = false;
+        getSystemService(InputManager.class).unregisterInputDeviceListener(this);
         handler.removeCallbacksAndMessages(null);
         setMouse(false, false);
         closeMenu();
@@ -91,9 +95,30 @@ public class PadService extends AccessibilityService {
     }
 
     @Override
+    public void onInputDeviceAdded(int device) {
+    }
+
+    @Override
+    public void onInputDeviceChanged(int device) {
+    }
+
+    @Override
+    public void onInputDeviceRemoved(int device) {
+        if (device != controller) return;
+        handler.removeCallbacks(openMenu);
+        held.clear();
+        consumed.clear();
+        tapped = Config.NO_BUTTON;
+        setMouse(false, false);
+        closeMenu();
+        handler.post(applyGrab);
+    }
+
+    @Override
     protected boolean onKeyEvent(KeyEvent event) {
         int button = event.getKeyCode();
         if (!KeyEvent.isGamepadButton(button)) return false;
+        controller = event.getDeviceId();
         if (event.getAction() == KeyEvent.ACTION_UP) {
             held.remove(button);
             handler.post(applyGrab);
@@ -148,6 +173,11 @@ public class PadService extends AccessibilityService {
         if (shortcut == null && !cancel) return;
         closeMenu();
         if (shortcut != null) run(shortcut);
+    }
+
+    private void choose(Shortcuts shortcut) {
+        closeMenu();
+        run(shortcut);
     }
 
     private boolean isMainButtonHeldWith(int button) {
@@ -364,8 +394,15 @@ public class PadService extends AccessibilityService {
         tapped = Config.NO_BUTTON;
         held.removeIf(button -> !config.isMainButton(button));
         Ui.theme = config.theme();
-        menu = new MenuView(Config.localized(this), config, cursor != null);
-        windows.addView(menu, overlay(menu.width(), WindowManager.LayoutParams.WRAP_CONTENT));
+        menu = new MenuView(Config.localized(this), config, cursor != null, this::choose);
+        menu.setOnTouchListener((view, touch) -> {
+            if (touch.getAction() == MotionEvent.ACTION_OUTSIDE) closeMenu();
+            return true;
+        });
+        WindowManager.LayoutParams params = overlay(menu.width(), WindowManager.LayoutParams.WRAP_CONTENT);
+        params.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        params.flags |= WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
+        windows.addView(menu, params);
         grabSticks(true);
     }
 
