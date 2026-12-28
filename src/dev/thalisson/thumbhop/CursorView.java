@@ -38,7 +38,7 @@ class CursorView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         canvas.translate(x, y);
-        fill.setColor(pressed ? 0xFFFCA311 : Color.WHITE);
+        fill.setColor(pressed ? 0xFF4FC9BF : Color.WHITE);
         canvas.drawPath(arrow, fill);
         canvas.drawPath(arrow, outline);
     }
