@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.2] - 2026-12-28
+
+### Changed
+
+- The launcher symbol is slightly smaller, to match the size of the other icons.
+
 ## [1.3.1] - 2026-12-27
 
 ### Changed
