@@ -13,18 +13,21 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.function.Consumer;
 
 class MenuView extends LinearLayout {
     private static final int COLUMNS = 2;
     private static final int WIDTH_DP = 600;
 
     private final Config config;
+    private final Consumer<Shortcuts> onTap;
     private final List<LinearLayout> tiles = new ArrayList<>();
     private int index;
 
-    MenuView(Context context, Config config, boolean mouseOn) {
+    MenuView(Context context, Config config, boolean mouseOn, Consumer<Shortcuts> onTap) {
         super(context);
         this.config = config;
+        this.onTap = onTap;
         setOrientation(VERTICAL);
         GradientDrawable panel = Ui.shape(context, Ui.theme.ground, 20);
         panel.setStroke(dp(1), Ui.theme.hairline());
@@ -99,6 +102,7 @@ class MenuView extends LinearLayout {
         if (large) Ui.strong(text);
         text.setMaxLines(2);
         tile.addView(text, Ui.size(0, -2, 1, dp(12)));
+        tile.setOnClickListener(view -> onTap.accept(shortcut));
         tiles.add(tile);
         return tile;
     }

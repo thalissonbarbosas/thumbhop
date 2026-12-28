@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.1] - 2026-12-27
+
+### Added
+
+- The quick menu works by touch: tap an item to open it, or outside the menu to close it.
+
+### Fixed
+
+- The quick menu and the mouse stayed on the screen when the controller disconnected.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added
