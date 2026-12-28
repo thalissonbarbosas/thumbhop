@@ -1,10 +1,14 @@
 # Changelog
 
-## [Unreleased]
+## [1.3.0] - 2026-12-27
 
 ### Added
 
 - **Settings** has a link to ThumbHop on GitHub.
+
+### Changed
+
+- The Light and Night themes use the teal of the logo instead of orange, and so does the cursor while it presses.
 
 ## [1.2.2] - 2026-12-27
 
