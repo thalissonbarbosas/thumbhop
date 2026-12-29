@@ -1,8 +1,8 @@
 # ThumbHop
 
-Control your whole Android phone with a gamepad. Open games, switch apps, check notifications, type and move a mouse cursor without touching the screen.
+Control your whole Android phone with a gamepad. Open your game launchers, switch apps, check notifications, type and move a mouse cursor without touching the screen.
 
-No root. In English, Portuguese and Spanish.
+No root. In English, Brazilian Portuguese and Spanish, with dark and light themes.
 
 <p align="center">
   <img src="docs/quick-menu.png" width="49%" alt="Quick menu with two apps, recent apps, notifications, keyboard and mouse mode">
@@ -32,7 +32,7 @@ Tap **Home** or **View (−)** for the quick menu. In a game, hold View.
 
 ## Privacy
 
-ThumbHop is an accessibility service, so it can read the screen and the controller. It uses that to find text fields, keyboard keys and the app in front, and stores only your settings. It goes online only when you check for updates on GitHub, and never sends what is on the screen or what you press.
+ThumbHop is an accessibility service, so it can read the screen and the controller. It uses that to find text fields, keyboard keys and the app in front, and stores only your settings. It goes online only when you check for updates on GitHub, which sees your IP address as on any visit, and never sends what is on the screen or what you press.
 
 ## License
 
