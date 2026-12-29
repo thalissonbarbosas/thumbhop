@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_description">Controls all of Android with a gamepad: cursor, shortcuts, recent apps, notifications and keyboard. Reads the screen only to find text fields, keyboard keys and the app in front. Uses the internet only when you check for updates.</string>
+    <string name="service_description">Controls all of Android with a gamepad: cursor, shortcuts, recent apps, notifications and keyboard. Reads the screen only to find text fields, keyboard keys and the app in front. Never uses the internet.</string>
     <string name="service_on">Service is on</string>
     <string name="service_off">Service is off</string>
     <string name="main_button">Main button</string>
@@ -38,6 +38,9 @@
     <string name="press_button">Press a button on the controller, or use the D-pad to cancel</string>
     <string name="turn_on">Turn the service on</string>
     <string name="turn_on_detail">Nothing works until ThumbHop is on in Accessibility</string>
+    <string name="consent">ThumbHop uses the Android accessibility service to work.\n\nIt reads the buttons you press on the controller, the text fields and keyboard keys on the screen, and which app is in front. It uses this to move the cursor, tap, type and switch apps for you.\n\nOnly your settings are saved, on this phone. Nothing is sent: ThumbHop has no internet access.\n\nDo you agree?</string>
+    <string name="consent_accept">Agree</string>
+    <string name="consent_decline">No, thanks</string>
     <string name="hint_tabs">Switch tab</string>
     <string name="hint_change">Change</string>
     <string name="hint_clear">Clear</string>
@@ -66,15 +69,6 @@
     <string name="theme_light">Light</string>
     <string name="theme_sand">Sand</string>
     <string name="tab_settings">Settings</string>
-    <string name="settings_hint">Theme, language, updates and defaults</string>
-    <string name="update">Check for updates</string>
-    <string name="update_checking">Checking…</string>
-    <string name="update_downloading">Downloading…</string>
-    <string name="update_available">ThumbHop %1$s is available</string>
-    <string name="update_install">Update</string>
-    <string name="update_later">Later</string>
-    <string name="update_none">You have the latest version</string>
-    <string name="update_check_failed">Could not check for updates</string>
-    <string name="update_failed">Could not install the update</string>
+    <string name="settings_hint">Theme, language and defaults</string>
     <string name="github">ThumbHop on GitHub</string>
 </resources>

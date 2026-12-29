@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_description">Controla o Android inteiro pelo gamepad: cursor, atalhos, apps abertos, notificações e teclado. Lê a tela só para achar campos de texto, teclas do teclado e o app em primeiro plano. Só usa a internet quando você busca atualizações.</string>
+    <string name="service_description">Controla o Android inteiro pelo gamepad: cursor, atalhos, apps abertos, notificações e teclado. Lê a tela só para achar campos de texto, teclas do teclado e o app em primeiro plano. Nunca usa a internet.</string>
     <string name="service_on">Serviço ligado</string>
     <string name="service_off">Serviço desligado</string>
     <string name="main_button">Botão principal</string>
@@ -38,6 +38,9 @@
     <string name="press_button">Aperte um botão no controle, ou use o direcional para cancelar</string>
     <string name="turn_on">Ligar o serviço</string>
     <string name="turn_on_detail">Nada funciona até o ThumbHop ser ativado em Acessibilidade</string>
+    <string name="consent">O ThumbHop usa o serviço de acessibilidade do Android para funcionar.\n\nEle lê os botões que você aperta no controle, os campos de texto e as teclas do teclado na tela e qual app está em primeiro plano. Com isso ele move o cursor, toca, digita e troca de app para você.\n\nSó os seus ajustes ficam guardados, neste aparelho. Nada é enviado: o ThumbHop não tem acesso à internet.\n\nVocê concorda?</string>
+    <string name="consent_accept">Concordo</string>
+    <string name="consent_decline">Não, obrigado</string>
     <string name="hint_tabs">Trocar aba</string>
     <string name="hint_change">Alterar</string>
     <string name="hint_clear">Remover</string>
@@ -64,15 +67,6 @@
     <string name="theme_light">Claro</string>
     <string name="theme_sand">Areia</string>
     <string name="tab_settings">Ajustes</string>
-    <string name="settings_hint">Tema, idioma, atualizações e padrões</string>
-    <string name="update">Buscar atualizações</string>
-    <string name="update_checking">Buscando…</string>
-    <string name="update_downloading">Baixando…</string>
-    <string name="update_available">ThumbHop %1$s disponível</string>
-    <string name="update_install">Atualizar</string>
-    <string name="update_later">Depois</string>
-    <string name="update_none">Você já tem a versão mais recente</string>
-    <string name="update_check_failed">Não foi possível buscar atualizações</string>
-    <string name="update_failed">Não foi possível instalar a atualização</string>
+    <string name="settings_hint">Tema, idioma e padrões</string>
     <string name="github">ThumbHop no GitHub</string>
 </resources>
