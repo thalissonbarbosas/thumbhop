@@ -1,6 +1,6 @@
 # ThumbHop
 
-Android gamepad launcher in plain Java, no Gradle and no dependencies: `build.sh` runs `aapt2`, `javac`, `d8` and `apksigner` from the Android SDK. Needs Android 14 or newer. See `README.md` for the shortcuts.
+Android gamepad launcher in plain Java, no Gradle and no dependencies: `build.sh` runs `aapt2`, `javac`, `d8` and `apksigner` from the Android SDK. Needs Android 14 or newer. See `docs/guide.md` for the shortcuts, the limits and the build.
 
 ## Tests
 
