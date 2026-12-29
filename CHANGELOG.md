@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- A consent screen before the accessibility settings.
+
+### Removed
+
+- The update check and the internet permission. Google Play updates the app.
+
 ## [1.3.2] - 2026-12-28
 
 ### Changed
