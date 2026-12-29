@@ -33,12 +33,6 @@ It turns on by itself in notifications and the keyboard, and off again when you 
 | Menu (+) | Recent apps | Enter |
 | L1 / R1 | Swipe sideways | Same |
 
-## Updates
-
-In **Settings**, choose "Check for updates". ThumbHop looks for a newer release on GitHub, shows what changed and opens the Android installer, which only accepts an APK signed with the same key. The first time, Android asks you to allow installs from ThumbHop; then choose "Check for updates" again. ThumbHop closes while it updates, and the service stays on.
-
-Versions before 1.2.0 have no such button: install 1.2.0 by hand once.
-
 ## GameSir G8+
 
 - **Do not hold Home and Menu (+) together:** three seconds restores the controller's factory settings.
@@ -59,4 +53,4 @@ ANDROID_HOME=/path/to/sdk ./build.sh
 
 The APK lands in `out/ThumbHop.apk`, signed with your debug key.
 
-To release, bump the version in `AndroidManifest.xml`, add its section to `CHANGELOG.md`, push to `main` and run `./release.sh publish`. Without `publish` it only builds the signed APK.
+To release, bump the version in `AndroidManifest.xml`, add its section to `CHANGELOG.md` and merge. `./release.sh publish` makes the GitHub release, and `./play.sh` makes the signed bundle for Google Play, in `out/thumbhop-<version>.aab`.

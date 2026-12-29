@@ -32,7 +32,7 @@ Tap **Home** or **View (−)** for the quick menu. In a game, hold View.
 
 ## Privacy
 
-ThumbHop is an accessibility service, so it can read the screen and the controller. It uses that to find text fields, keyboard keys and the app in front, and stores only your settings. It goes online only when you check for updates on GitHub, which sees your IP address as on any visit, and never sends what is on the screen or what you press.
+ThumbHop is an accessibility service, so it can read the screen and the controller. It uses that to find text fields, keyboard keys and the app in front, and stores only your settings. It has no internet access, so nothing leaves your phone. [Privacy policy](docs/privacy.md).
 
 ## License
 
