@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.0] - 2026-12-30
+
+### Added
+
+- **Controller** has "Pause ThumbHop", which turns the accessibility service off before you open a bank app that refuses to run with it. Turn it back on under Accessibility.
+
 ## [1.3.2] - 2026-12-28
 
 ### Changed
