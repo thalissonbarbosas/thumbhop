@@ -254,6 +254,16 @@ public class MainActivity extends Activity {
         mainButtonRow(R.drawable.ic_second, R.string.second_button, R.string.second_detail, Config.SECOND);
         row(icon(R.drawable.ic_help), getString(R.string.back_buttons), getString(R.string.back_detail), null,
                 () -> dialog().setTitle(R.string.back_buttons).setMessage(R.string.back_steps).setPositiveButton(android.R.string.ok, null).show(), null);
+        if (PadService.running) {
+            row(icon(R.drawable.ic_power), getString(R.string.pause), getString(R.string.pause_detail), null, this::pauseService, null);
+        }
+    }
+
+    private void pauseService() {
+        PadService.pause();
+        render(false);
+        scroll.scrollTo(0, 0);
+        content.requestFocus();
     }
 
     private void settingsTab() {

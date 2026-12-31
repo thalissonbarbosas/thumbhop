@@ -38,6 +38,8 @@
     <string name="press_button">Press a button on the controller, or use the D-pad to cancel</string>
     <string name="turn_on">Turn the service on</string>
     <string name="turn_on_detail">Nothing works until ThumbHop is on in Accessibility</string>
+    <string name="pause">Pause ThumbHop</string>
+    <string name="pause_detail">For bank apps that block it. Turn it back on in Accessibility</string>
     <string name="hint_tabs">Switch tab</string>
     <string name="hint_change">Change</string>
     <string name="hint_clear">Clear</string>

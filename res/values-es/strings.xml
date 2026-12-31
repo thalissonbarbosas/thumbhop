@@ -38,6 +38,8 @@
     <string name="press_button">Pulsa un botón del mando, o usa la cruceta para cancelar</string>
     <string name="turn_on">Activar el servicio</string>
     <string name="turn_on_detail">Nada funciona hasta activar ThumbHop en Accesibilidad</string>
+    <string name="pause">Pausar ThumbHop</string>
+    <string name="pause_detail">Para apps de banco que lo bloquean. Vuelve a activarlo en Accesibilidad</string>
     <string name="hint_tabs">Cambiar pestaña</string>
     <string name="hint_change">Cambiar</string>
     <string name="hint_clear">Quitar</string>

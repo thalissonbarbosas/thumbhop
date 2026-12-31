@@ -42,6 +42,7 @@ public class PadService extends AccessibilityService implements InputManager.Inp
 
     static boolean running;
     static IntConsumer capture;
+    private static PadService connected;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Set<Integer> held = new HashSet<>();
@@ -77,12 +78,19 @@ public class PadService extends AccessibilityService implements InputManager.Inp
         scroller = new Finger(this);
         getSoftKeyboardController().setShowMode(SHOW_MODE_IGNORE_HARD_KEYBOARD);
         getSystemService(InputManager.class).registerInputDeviceListener(this, handler);
+        connected = this;
         running = true;
+    }
+
+    static void pause() {
+        running = false;
+        if (connected != null) connected.disableSelf();
     }
 
     @Override
     public boolean onUnbind(Intent intent) {
         running = false;
+        connected = null;
         getSystemService(InputManager.class).unregisterInputDeviceListener(this);
         handler.removeCallbacksAndMessages(null);
         setMouse(false, false);

@@ -33,6 +33,10 @@ It turns on by itself in notifications and the keyboard, and off again when you 
 | Menu (+) | Recent apps | Enter |
 | L1 / R1 | Swipe sideways | Same |
 
+## Pause for bank apps
+
+Some bank apps may refuse to open while an accessibility service like ThumbHop is on. In **Controller**, choose "Pause ThumbHop" before you open the bank app. Android does not let an app turn its own accessibility service back on, so choose "Turn the service on" afterwards and allow it under Accessibility.
+
 ## Updates
 
 In **Settings**, choose "Check for updates". ThumbHop looks for a newer release on GitHub, shows what changed and opens the Android installer, which only accepts an APK signed with the same key. The first time, Android asks you to allow installs from ThumbHop; then choose "Check for updates" again. ThumbHop closes while it updates, and the service stays on.

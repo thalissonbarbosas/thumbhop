@@ -38,6 +38,8 @@
     <string name="press_button">Aperte um botão no controle, ou use o direcional para cancelar</string>
     <string name="turn_on">Ligar o serviço</string>
     <string name="turn_on_detail">Nada funciona até o ThumbHop ser ativado em Acessibilidade</string>
+    <string name="pause">Pausar o ThumbHop</string>
+    <string name="pause_detail">Para apps de banco que o bloqueiam. Religue em Acessibilidade</string>
     <string name="hint_tabs">Trocar aba</string>
     <string name="hint_change">Alterar</string>
     <string name="hint_clear">Remover</string>
